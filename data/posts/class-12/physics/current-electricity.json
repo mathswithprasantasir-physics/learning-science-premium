@@ -1,0 +1,20 @@
+{
+  "id": "current-electricity",
+  "title": "🔋 Current Electricity",
+  "class": "12",
+  "subject": "physics",
+  "chapter": "3",
+  "price": 49,
+  "excerpt": "Comprehensive study material on Ohm's Law, Kirchhoff's Laws, Potentiometer, and Wheatstone Bridge.",
+  "topics": [
+    "Electric Current and Drift Velocity",
+    "Ohm's Law and Resistance",
+    "Color Coding of Resistors",
+    "Cells, EMF, and Internal Resistance",
+    "Kirchhoff's Laws",
+    "Wheatstone Bridge",
+    "Potentiometer"
+  ],
+  "fullContent": "<h1>Current Electricity</h1><p>The study of electric charges in motion is called current electricity.</p><h2>Drift Velocity</h2><p>vd = (eE/m)τ, where τ is relaxation time.</p><h2>Ohm's Law</h2><p>V = IR. The current flowing through a conductor is directly proportional to the potential difference across its ends, provided physical conditions remain constant.</p><h2>Kirchhoff's Laws</h2><p><strong>1. Junction Rule:</strong> The algebraic sum of currents meeting at a junction is zero (ΣI = 0).</p><p><strong>2. Loop Rule:</strong> The algebraic sum of changes in potential around any closed loop is zero (ΣΔV = 0).</p><h2>Wheatstone Bridge</h2><p>Balanced condition: P/Q = R/S</p>",
+  "downloadFile": "current-electricity-notes.pdf"
+}

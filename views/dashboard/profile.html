@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .dashboard-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+        .sidebar {
+            width: 250px;
+            background: #1a1a2e;
+            color: #fff;
+            padding: 30px 20px;
+            min-height: 100vh;
+        }
+        .sidebar a {
+            display: block;
+            color: #a0aec0;
+            padding: 10px 16px;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 4px;
+        }
+        .sidebar a:hover, .sidebar a.active {
+            background: rgba(108,99,255,0.2);
+            color: #fff;
+        }
+        .main-content {
+            flex: 1;
+            padding: 30px;
+            background: #f5f7fa;
+        }
+        .profile-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            max-width: 600px;
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 14px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .info-label { color: #666; font-weight: 500; }
+        .info-val { font-weight: 600; color: #1a1a2e; }
+    </style>
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <h2 style="color:#6C63FF;">📚 Premium</h2>
+            <nav>
+                <a href="/dashboard/">📊 Dashboard</a>
+                <a href="/dashboard/my-purchases.html">📥 My Purchases</a>
+                <a href="/dashboard/profile.html" class="active">👤 Profile</a>
+                <a href="#" onclick="logout()">🚪 Logout</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <h1>👤 Student Profile</h1>
+            <p style="color:#666; margin-bottom: 24px;">Manage your account details and learning preferences.</p>
+
+            <div class="profile-card">
+                <div class="info-row">
+                    <span class="info-label">Full Name</span>
+                    <span class="info-val" id="profileName">Student</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Email Address</span>
+                    <span class="info-val" id="profileEmail">-</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">User ID</span>
+                    <span class="info-val" id="profileId">-</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Role</span>
+                    <span class="info-val" id="profileRole">Student</span>
+                </div>
+                <div style="margin-top: 24px;">
+                    <a href="/browse.html" class="btn btn-primary">Browse Study Notes</a>
+                    <button onclick="logout()" class="btn btn-secondary" style="margin-left: 8px;">Logout</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        async function checkAuth() {
+            const token = localStorage.getItem('authToken');
+            if (!token) {
+                window.location.href = '/login.html?redirect=/dashboard/profile.html';
+                return false;
+            }
+            try {
+                const response = await fetch('/api/auth/verify-session', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+                if (!data.valid) {
+                    localStorage.removeItem('authToken');
+                    window.location.href = '/login.html?redirect=/dashboard/profile.html';
+                    return false;
+                }
+                return data.user;
+            } catch {
+                return false;
+            }
+        }
+
+        async function loadProfile() {
+            const user = await checkAuth();
+            if (!user) return;
+
+            document.getElementById('profileName').textContent = user.fullName || 'Student';
+            document.getElementById('profileEmail').textContent = user.email || '-';
+            document.getElementById('profileId').textContent = '#' + (user.userId || user.id || '1');
+            document.getElementById('profileRole').textContent = user.isAdmin ? 'Admin' : 'Student';
+        }
+
+        function logout() {
+            localStorage.removeItem('authToken');
+            window.location.href = '/login.html';
+        }
+
+        document.addEventListener('DOMContentLoaded', loadProfile);
+    </script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Purchases - Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .dashboard-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+        .sidebar {
+            width: 250px;
+            background: #1a1a2e;
+            color: #fff;
+            padding: 30px 20px;
+            min-height: 100vh;
+        }
+        .sidebar a {
+            display: block;
+            color: #a0aec0;
+            padding: 10px 16px;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 4px;
+        }
+        .sidebar a:hover, .sidebar a.active {
+            background: rgba(108,99,255,0.2);
+            color: #fff;
+        }
+        .main-content {
+            flex: 1;
+            padding: 30px;
+            background: #f5f7fa;
+        }
+        .purchase-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .empty { color: #888; text-align: center; padding: 40px 0; }
+    </style>
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <h2 style="color:#6C63FF;">📚 Premium</h2>
+            <nav>
+                <a href="/dashboard/">📊 Dashboard</a>
+                <a href="/dashboard/my-purchases.html" class="active">📥 My Purchases</a>
+                <a href="/dashboard/profile.html">👤 Profile</a>
+                <a href="#" onclick="logout()">🚪 Logout</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <h1>📥 My Purchased Notes</h1>
+            <p style="color:#666; margin-bottom: 24px;">Access all your unlocked notes and study materials anytime.</p>
+
+            <div id="purchasesList">
+                <p class="empty">Loading purchases...</p>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        async function checkAuth() {
+            const token = localStorage.getItem('authToken');
+            if (!token) {
+                window.location.href = '/login.html?redirect=/dashboard/my-purchases.html';
+                return false;
+            }
+            try {
+                const response = await fetch('/api/auth/verify-session', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+                if (!data.valid) {
+                    localStorage.removeItem('authToken');
+                    window.location.href = '/login.html?redirect=/dashboard/my-purchases.html';
+                    return false;
+                }
+                return data.user;
+            } catch {
+                return false;
+            }
+        }
+
+        async function loadPurchases() {
+            const user = await checkAuth();
+            if (!user) return;
+
+            try {
+                const token = localStorage.getItem('authToken');
+                const response = await fetch('/api/dashboard/index', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+
+                const container = document.getElementById('purchasesList');
+                if (data.recentPurchases && data.recentPurchases.length > 0) {
+                    container.innerHTML = data.recentPurchases.map(p => `
+                        <div class="purchase-card">
+                            <div>
+                                <h3 style="margin-bottom:4px;">${p.postTitle}</h3>
+                                <span class="badge" style="background:#e0e7ff;color:#4338ca;padding:2px 8px;border-radius:4px;font-size:12px;">
+                                    ${p.postClass ? 'Class ' + p.postClass : ''} ${p.postSubject || ''}
+                                </span>
+                                <span style="font-size:13px;color:#888;margin-left:8px;">Purchased on ${new Date(p.purchasedAt).toLocaleDateString()}</span>
+                            </div>
+                            <div>
+                                <a href="/blog/${p.postId}" class="btn btn-primary btn-sm">Read Notes →</a>
+                            </div>
+                        </div>
+                    `).join('');
+                } else {
+                    container.innerHTML = `
+                        <div class="empty">
+                            <p>You have not purchased any notes yet.</p>
+                            <a href="/browse.html" class="btn btn-primary" style="margin-top:12px;display:inline-block;">Browse Available Notes →</a>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Purchases load error:', error);
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('authToken');
+            window.location.href = '/login.html';
+        }
+
+        document.addEventListener('DOMContentLoaded', loadPurchases);
+    </script>
+</body>
+</html>

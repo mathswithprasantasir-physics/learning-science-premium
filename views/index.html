@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Physics Premium</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/" class="logo">📚 Physics Premium</a>
+      <div class="nav-links">
+        <a href="/browse.html">Browse</a>
+        <a href="/dashboard/">Dashboard</a>
+        <a href="/login.html" class="btn btn-sm btn-primary">Login</a>
+        <a href="/register.html" class="btn btn-sm btn-secondary">Register</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-content">
+      <h1>📚 Premium Learning Notes</h1>
+      <p>Complete notes, PYQs, and study materials for <strong>Physics & Maths</strong></p>
+      <div class="hero-stats">
+        <span>✅ 100+ Chapters</span>
+        <span>✅ Class 9-12</span>
+        <span>✅ ₹1 Only</span>
+      </div>
+      <a href="/browse.html" class="btn btn-primary btn-lg">Start Learning →</a>
+    </div>
+  </header>
+
+  <section class="features">
+    <div class="feature-card">
+      <span>📖</span>
+      <h3>Complete Notes</h3>
+      <p>All chapters with formulas, derivations, and diagrams</p>
+    </div>
+    <div class="feature-card">
+      <span>📝</span>
+      <h3>PYQs Included</h3>
+      <p>Previous 10 years questions with solutions</p>
+    </div>
+    <div class="feature-card">
+      <span>📱</span>
+      <h3>PDF Download</h3>
+      <p>Download full content as PDF after payment</p>
+    </div>
+  </section>
+
+  <section class="recent-posts">
+    <h2>📚 Recent Notes</h2>
+    <div class="posts-grid" id="postsGrid">
+      <p>Loading...</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Physics Premium. All rights reserved.</p>
+  </footer>
+
+  <script>
+    async function loadPosts() {
+      try {
+        const response = await fetch('/api/blog/posts');
+        const posts = await response.json();
+
+        const grid = document.getElementById('postsGrid');
+        grid.innerHTML = posts.slice(0, 6).map(post => `
+          <div class="post-card">
+            <span class="badge">${post.class} • ${post.subject}</span>
+            <h3>${post.title}</h3>
+            <p>${post.excerpt || ''}</p>
+            <div class="post-footer">
+              <span class="price">₹${post.price}</span>
+              <a href="/blog/${post.slug}" class="btn btn-sm btn-primary">Buy Now</a>
+            </div>
+          </div>
+        `).join('');
+      } catch (error) {
+        console.error('Error:', error);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', loadPosts);
+  </script>
+</body>
+</html>

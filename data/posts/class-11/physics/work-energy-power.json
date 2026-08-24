@@ -1,0 +1,20 @@
+{
+  "id": "work-energy-power",
+  "title": "⚙️ Work, Energy and Power",
+  "class": "11",
+  "subject": "physics",
+  "chapter": "6",
+  "price": 39,
+  "excerpt": "Clear concepts of Work-Energy Theorem, Conservative forces, Potential Energy, and Collisions.",
+  "topics": [
+    "Work done by constant and variable force",
+    "Kinetic Energy",
+    "Work-Energy Theorem",
+    "Potential Energy",
+    "Conservation of Mechanical Energy",
+    "Power",
+    "Elastic and Inelastic Collisions"
+  ],
+  "fullContent": "<h1>Work, Energy, and Power</h1><h2>Work</h2><p>Work is said to be done when a force causes displacement. W = F·d = F d cosθ</p><h2>Work-Energy Theorem</h2><p>The net work done on an object is equal to its change in kinetic energy. W_net = ΔK = K_f - K_i</p><h2>Potential Energy</h2><p>Energy possessed by virtue of position or configuration. For gravity: U = mgh. For a spring: U = ½kx²</p><h2>Conservation of Energy</h2><p>For conservative forces, total mechanical energy (K + U) remains constant. K_i + U_i = K_f + U_f</p><h2>Collisions</h2><p>In elastic collisions, both momentum and kinetic energy are conserved. In inelastic collisions, only momentum is conserved.</p>",
+  "downloadFile": "work-energy-power-notes.pdf"
+}

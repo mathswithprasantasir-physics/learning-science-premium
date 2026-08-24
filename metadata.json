@@ -1,0 +1,8 @@
+{
+  "name": "Physics Premium",
+  "description": "Premium learning notes and study materials platform for Physics and Maths with chapter browsing, previews, and user dashboards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
